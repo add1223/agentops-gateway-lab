@@ -1,0 +1,17 @@
+# 敏感配置
+*.env
+*.local
+*_secret.yaml
+*.key
+*.pem
+
+# 日志（可选，也可提交脱敏日志）
+logs/*.log
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
