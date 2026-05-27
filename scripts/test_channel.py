@@ -3,11 +3,11 @@
 # 用途: 模拟四个 Agent 入口的消息发送
 
 import subprocess
-import os
 import sys
 
-# 设置环境变量
-os.environ['DEEPSEEK_API_KEY'] = 'sk-e2455df988a14f149049b6ad6ad4ab01'
+# 设置环境变量（从环境变量读取，不在代码中硬编码）
+if 'DEEPSEEK_API_KEY' not in os.environ:
+    raise ValueError("请设置环境变量 DEEPSEEK_API_KEY")
 
 # PowerShell 完整路径
 POWERSHELL_PATH = r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -44,7 +44,7 @@ def send_message_cli(agent_id: str, message: str) -> dict:
     try:
         # 创建临时脚本文件
         temp_file = 'temp_test_' + agent_id + '.ps1'
-        script_content = '''$env:DEEPSEEK_API_KEY = "sk-e2455df988a14f149049b6ad6ad4ab01"
+        script_content = '''$env:DEEPSEEK_API_KEY = $using:env:DEEPSEEK_API_KEY
 openclaw agent --agent ''' + agent_id + ''' --message "''' + message + '''" --local
 '''
         # 写入临时脚本
